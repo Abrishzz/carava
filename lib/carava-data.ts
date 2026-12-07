@@ -137,9 +137,9 @@ export const faqItems = [
 ]
 
 export const initialBookings: DemoBooking[] = [
-  { id: "BK-2041", worker: "Abebe Tadesse", service: "Kitchen light repair", date: "Nov 24, 2026 · 10:00 AM", status: "Confirmed", amount: 900 },
-  { id: "BK-2038", worker: "Lemlem Hailu", service: "Home deep clean", date: "Nov 19, 2026 · 9:00 AM", status: "Completed", amount: 1800 },
-  { id: "BK-2031", worker: "Sara Mekonnen", service: "Family dinner prep", date: "Nov 28, 2026 · 2:00 PM", status: "Requested", amount: 1200 },
+  { id: "BK-2041", worker: "Abebe Tadesse", service: "Kitchen light repair", date: "2026-11-24", schedule: "10:00", status: "Confirmed", amount: 900 },
+  { id: "BK-2038", worker: "Lemlem Hailu", service: "Home deep clean", date: "2026-11-19", schedule: "09:00", status: "Completed", amount: 1800 },
+  { id: "BK-2031", worker: "Sara Mekonnen", service: "Family dinner prep", date: "2026-11-28", schedule: "14:00", status: "Requested", amount: 1200 },
 ]
 
 // MVP: only the customer and worker workspaces are enabled for now.
@@ -367,6 +367,12 @@ export function formatDate(value: string, locale: Locale = "en") {
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return value
   return new Intl.DateTimeFormat(locale === "am" ? "am-ET" : locale === "om" ? "om-ET" : "en-ET", { dateStyle: "medium" }).format(date)
+}
+
+export function formatTime(value: string, locale: Locale = "en") {
+  const match = /^(\d{1,2}):(\d{2})/.exec(value)
+  if (!match) return value
+  return new Intl.DateTimeFormat(locale === "am" ? "am-ET" : locale === "om" ? "om-ET" : "en-ET", { hour: "numeric", minute: "2-digit" }).format(new Date(2020, 0, 1, Number(match[1]), Number(match[2])))
 }
 
 export const slugify = (value: string) => value.toLowerCase().replaceAll("&", "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")

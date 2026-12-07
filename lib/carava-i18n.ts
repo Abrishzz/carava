@@ -625,8 +625,87 @@ const completionCopy: Record<Exclude<Locale, "en">, Record<string, string>> = {
   }
 }
 
+const marketplaceCopy: Record<Exclude<Locale, "en">, Record<string, string>> = {
+  am: {
+    "Save": "አስቀምጥ", "Unsave": "ከተቀመጡት አስወግድ", "Apply": "አመልክት", "Applied": "ተመልክቷል", "Application sent": "ማመልከቻ ተልኳል", "Apply for this job": "ለዚህ ስራ አመልክት", "Saved job": "የተቀመጠ ስራ", "Save this job": "ይህን ስራ አስቀምጥ",
+    "Local employer": "የአካባቢ አሰሪ", "Job saved to this browser.": "ስራው በዚህ አሳሽ ውስጥ ተቀምጧል።", "Job removed from saved jobs.": "ስራው ከተቀመጡ ስራዎች ተወግዷል።",
+    "Good work is out there": "ጥሩ ስራ እዚህ አለ", "GOOD WORK IS OUT THERE": "ጥሩ ስራ እዚህ አለ", "Browse local jobs from Adama employers, then explore what feels right for you.": "የአዳማ አሰሪዎችን የአካባቢ ስራዎች ይመልከቱ፣ ከዚያ ለእርስዎ የሚስማማውን ያስሱ።",
+    "Private household": "የግል ቤተሰብ", "Discuss in demo": "በማሳያው ውስጥ ይወያዩ", "A new local opportunity. Discuss schedule and details with the employer.": "አዲስ የአካባቢ እድል። ጊዜና ዝርዝሮቹን ከአሰሪው ጋር ይወያዩ።",
+    "Electrician": "ኤሌክትሪሻን", "Home cleaning": "የቤት ጽዳት", "Tailor": "ልብስ ሰፊ",
+    "Adama city center": "የአዳማ መሃል",
+    "Bole, Adama": "ቦሌ፣ አዳማ", "Mebrat Hayl, Adama": "መብራት ኃይል፣ አዳማ", "Kebele 09, Adama": "ቀበሌ 09፣ አዳማ", "Ganda, Adama": "ጋንዳ፣ አዳማ", "Shoa Ber, Adama": "ሸዋ በር፣ አዳማ", "Kebele 04, Adama": "ቀበሌ 04፣ አዳማ",
+    "Bole": "ቦሌ", "Ganda": "ጋንዳ", "Kebele 04": "ቀበሌ 04", "Kebele 09": "ቀበሌ 09", "Mebrat Hayl": "መብራት ኃይል", "Tulu Dimtu": "ቱሉ ዲምቱ", "Shoa Ber": "ሸዋ በር", "Dabe": "ዳቤ",
+    "Experienced Electrician for new café": "ልምድ ያለው ኤሌክትሪሻን ለአዲስ ካፌ", "Part-time weekend home cook": "የትርፍ ጊዜ የሳምንት መጨረሻ የቤት ምግብ አብሳይ", "Delivery rider — afternoon shift": "የማድረስ ሹፌር — ከሰዓት ፈረቃ", "Furniture carpenter for growing workshop": "የቤት ዕቃ አናጢ ለሚያድግ ወርክሾፕ", "Office cleaner, weekday mornings": "የቢሮ ጽዳት ሰራተኛ፣ በስራ ቀናት ጠዋት", "Construction helpers needed this week": "በዚህ ሳምንት የግንባታ ረዳቶች ያስፈልጋሉ", "Weekend event service team": "የሳምንት መጨረሻ የዝግጅት አገልግሎት ቡድን",
+    "Residential wiring project": "የቤት ኤሌክትሪክ ዝርጋታ ፕሮጀክት", "Weekend home cook": "የሳምንት መጨረሻ የቤት ምግብ አብሳይ", "Delivery rider": "የማድረስ ሹፌር", "Local job invitation": "የአካባቢ ስራ ጥሪ", "Adama employer": "የአዳማ አሰሪ",
+    "Looking for a licensed electrician to complete lighting and outlet installation for our new café space. Materials provided.": "ለአዲሱ ካፌ ቦታችን የመብራትና የመሰኪያ ተከላ ለማጠናቀቅ ፈቃድ ያለው ኤሌክትሪሻን እንፈልጋለን። ቁሳቁሶች ተዘጋጅተዋል።",
+    "Prepare lunch and dinner for a family of four each Saturday and Sunday. Ethiopian cuisine preferred.": "በየቅዳሜና እሁድ ለአራት አባላት ቤተሰብ ምሳና እራት ያዘጋጁ። የኢትዮጵያ ምግብ ተመራጭ ነው።",
+    "Join a growing local delivery team. Valid motorcycle license required; company motorbike available.": "በእድገት ላይ ካለው የአካባቢ ማድረስ ቡድን ይቀላቀሉ። የሞተር ሳይክል ፈቃድ ያስፈልጋል፤ የኩባንያው ሞተር ሳይክል ይገኛል።",
+    "We are adding an experienced carpenter to our small furniture team. Strong finishing skills are a plus.": "ለትንሹ የቤት ዕቃ ቡድናችን ልምድ ያለው አናጢ እየጨመርን ነው። ጠንካራ የማጠናቀቂያ ክህሎት ተጨማሪ ጥቅም ነው።",
+    "Keep a small office tidy each weekday morning. Two to three hours per day; supplies provided.": "በየስራ ቀኑ ጠዋት ትንሽ ቢሮ ንጹህ ያድርጉ። በቀን ሁለት እስከ ሶስት ሰዓት፤ ቁሳቁሶች ተዘጋጅተዋል።",
+    "Seeking three dependable helpers for a residential renovation. Lunch and transport allowance included.": "ለመኖሪያ ቤት ማሻሻያ ሶስት አስተማማኝ ረዳቶች እንፈልጋለን። የምሳና የትራንስፖርት አበል ተካቷል።",
+    "Join the café team for weekend events. Hospitality experience and friendly service are valued.": "ለሳምንት መጨረሻ ዝግጅቶች የካፌውን ቡድን ይቀላቀሉ። የእንግዳ አቀባበል ልምድና ወዳጃዊ አገልግሎት ይበረታታል።",
+    "2 hours ago": "ከ2 ሰዓት በፊት", "5 hours ago": "ከ5 ሰዓት በፊት", "Yesterday": "ትናንት", "2 days ago": "ከ2 ቀናት በፊት", "3 days ago": "ከ3 ቀናት በፊት", "Just now": "አሁን",
+    "ETB 3,500 / month": "ETB 3,500 / በወር", "ETB 6,000–9,000 / month": "ETB 6,000–9,000 / በወር", "ETB 10,000–14,000 / month": "ETB 10,000–14,000 / በወር", "ETB 6,000–8,000 / month": "ETB 6,000–8,000 / በወር", "ETB 450 / day": "ETB 450 / በቀን", "ETB 650 / day": "ETB 650 / በቀን", "ETB 700 / day": "ETB 700 / በቀን",
+    "Café lighting installation": "የካፌ መብራት ተከላ", "Commercial electrical": "የንግድ ኤሌክትሪክ", "Safe lighting and outlet installation for a new neighborhood café.": "ለአዲስ የሰፈር ካፌ ደህንነቱ የተጠበቀ የመብራትና የመሰኪያ ተከላ።",
+    "Home safety inspection": "የቤት ደህንነት ምርመራ", "A careful inspection and small repairs to help a family feel secure.": "ቤተሰብ ደህንነት እንዲሰማው በጥንቃቄ የተደረገ ምርመራና ትንሽ ጥገና።",
+    "Made-to-measure dining set": "በመጠን የተሰራ የመመገቢያ ስብስብ", "A locally made dining table and chairs with a durable natural finish.": "በአካባቢው የተሰራ ዘላቂ ተፈጥሯዊ ገጽታ ያለው የመመገቢያ ጠረጴዛና ወንበሮች።",
+    "Family celebration catering": "የቤተሰብ በዓል ምግብ አቅርቦት", "A seasonal menu prepared for a small family gathering.": "ለትንሽ የቤተሰብ ስብሰባ የተዘጋጀ ወቅታዊ ምናሌ።",
+    "Electrical safety training": "የኤሌክትሪክ ደህንነት ስልጠና", "Reviewed in demo": "በማሳያ ተገምግሟል", "Food preparation & hygiene": "የምግብ ዝግጅትና ንጽህና", "Local hospitality program": "የአካባቢ እንግዳ አቀባበል ፕሮግራም", "Carpentry & joinery": "የአናጢነትና የእንጨት ስራ",
+    "Adama Technical Training Center": "የአዳማ ቴክኒክና ሙያ ስልጠና ማዕከል", "Oromia Skills Development": "የኦሮሚያ ክህሎት ልማት",
+    "Fresh home-cooked meals for your week": "ለሳምንትዎ ትኩስ የቤት ውስጥ ምግብ", "A full home refresh, room by room": "ክፍል በክፍል ሙሉ የቤት እድሳት", "hour": "ሰዓት", "visit": "ጉብኝት",
+    "Kitchen light repair": "የኩሽና መብራት ጥገና", "Home deep clean": "የቤት ጥልቅ ጽዳት", "Family dinner prep": "የቤተሰብ እራት ዝግጅት",
+    "Your booking with Abebe is confirmed for Nov 24.": "ከአበበ ጋር ያለው ቦታ ማስያዝ ለኖቬም 24 ተረጋግጧል።", "Sara Mekonnen replied to your service request.": "ሳራ መኮንን ለአገልግሎት ጥያቄዎ መልስ ሰጥታለች።", "New worker profiles are available in your saved categories.": "በተቀመጡ ምድቦችዎ አዲስ የሰራተኛ መገለጫዎች አሉ።", "A customer shortlisted your application.": "ደንበኛው ማመልከቻዎን አጭር ዝርዝር አድርጎታል።",
+    "Demo booking update": "የማሳያ ቦታ ማስያዣ ዝመና", "Demo message": "የማሳያ መልዕክት", "Demo discovery update": "የማሳያ ፍለጋ ዝመና", "Demo application update": "የማሳያ ማመልከቻ ዝመና", "Service request": "የአገልግሎት ጥያቄ",
+    "Would Saturday morning work to talk through your request?": "ቅዳሜ ጠዋት ስለ ጥያቄዎ ለመወያየት ይስማማዎታል?",
+    "Requests in progress": "በሂደት ላይ ያሉ ጥያቄዎች", "People you want to work with": "አብረው መስራት የሚፈልጉዋቸው ሰዎች", "Your demo job posts": "የእርስዎ የማሳያ ስራ ልጥፎች", "Updates in this browser": "በዚህ አሳሽ ውስጥ ዝመናዎች",
+    "Demo profile is editable": "የማሳያ መገለጫው ሊታወቅ ይችላል", "Applications still in progress": "በሂደት ላይ ያሉ ማመልከቻዎች", "Requests not yet completed": "ገና ያልተጠናቀቁ ጥያቄዎች", "Demo value of active requests": "የንቁ ጥያቄዎች የማሳያ ዋጋ",
+    "Your momentum": "የእርስዎ እድገት", "Suggested opportunities": "የተጠቆሙ እድሎች", "Upcoming": "የሚመጡ", "Demo snapshot": "የማሳያ ማጠቃለያ",
+    "Confirmed": "ተረጋግጧል", "Requested": "ተጠይቋል", "Completed": "ተጠናቅቋል", "Cancelled": "ተሰርዟል", "In progress": "በሂደት ላይ", "Reschedule requested": "ጊዜ ማስተካከል ተጠይቋል", "Completion submitted": "ማጠናቀቂያ ቀርቧል",
+    "Available for new work": "አዲስ ስራ ለመቀበል ዝግጁ", "Limited availability": "ውስን መገኘት",
+    "Food & hospitality": "ምግብና እንግዳ አቀባበል", "A neighborhood café bringing locally sourced coffee, thoughtful hospitality, and a welcoming place to gather to Adama.": "በአካባቢው የተመረተ ቡና፣ በጥንቃቄ የተዘጋጀ እንግዳ አቀባበልና ለመሰብሰብ ምቹ ቦታ ወደ አዳማ የሚያመጣ የሰፈር ካፌ።"
+  },
+  om: {
+    "Save": "Olkaa'i", "Unsave": "Olkaa'amaa irraa baasi", "Apply": "Iyyadhu", "Applied": "Iyyatameera", "Application sent": "Iyyannoon ergameera", "Apply for this job": "Hojii kanaaf iyyadhu", "Saved job": "Hojii olkaa'ame", "Save this job": "Hojii kana olkaa'i",
+    "Local employer": "Qacarree naannoo", "Job saved to this browser.": "Hojiin browser kana keessatti olkaa'ameera.", "Job removed from saved jobs.": "Hojiin hojiiwwan olkaa'aman keessaa ba'eera.",
+    "Good work is out there": "Hojii gaariin as jira", "GOOD WORK IS OUT THERE": "Hojii gaariin as jira", "Browse local jobs from Adama employers, then explore what feels right for you.": "Hojiiwwan naannoo qacartoota Adaamaa ilaali, sana booda waan siif mijatu qoradhu.",
+    "Private household": "Mana dhuunfaa", "Discuss in demo": "Agarsiisa keessatti mari'adhu", "A new local opportunity. Discuss schedule and details with the employer.": "Carraa naannoo haaraa. Yeroo fi bal'ina qacarree waliin mari'adhu.",
+    "Electrician": "Elektirikshaanii", "Home cleaning": "Qulqulleessuu mana", "Tailor": "Ogeessa uffata hodhuu",
+    "Adama city center": "Giddu-galeessa Adaamaa",
+    "Bole, Adama": "Boolee, Adaamaa", "Mebrat Hayl, Adama": "Mabrata Hayili, Adaamaa", "Kebele 09, Adama": "Kebelee 09, Adaamaa", "Ganda, Adama": "Gaandaa, Adaamaa", "Shoa Ber, Adama": "Showaa Ber, Adaamaa", "Kebele 04, Adama": "Kebelee 04, Adaamaa",
+    "Bole": "Boolee", "Ganda": "Gaandaa", "Kebele 04": "Kebelee 04", "Kebele 09": "Kebelee 09", "Mebrat Hayl": "Mabrata Hayili", "Tulu Dimtu": "Tulluu Dimtuu", "Shoa Ber": "Showaa Ber", "Dabe": "Daabee",
+    "Experienced Electrician for new café": "Elektirikshaanii muuxannoo qabu kaafee haaraaf", "Part-time weekend home cook": "Bilcheessaa mana keessaa torban dhuma yeroo muraasaaf", "Delivery rider — afternoon shift": "Ogeessa geessuu — shiftaa waaree booda", "Furniture carpenter for growing workshop": "Ogeessa muka meeshaa mana keessaa warshaa guddatuuf", "Office cleaner, weekday mornings": "Qulqulleessaa waajjiraa, ganama guyyaa hojii", "Construction helpers needed this week": "Gargaartota ijaarsaa torban kana barbaadama", "Weekend event service team": "Garee tajaajila sagantaa torban dhuma",
+    "Residential wiring project": "Pirojektoo walqabsiisa elektirikii mana keessaa", "Weekend home cook": "Bilcheessaa mana keessaa torban dhuma", "Delivery rider": "Ogeessa geessuu", "Local job invitation": "Afeerraa hojii naannoo", "Adama employer": "Qacarree Adaamaa",
+    "Looking for a licensed electrician to complete lighting and outlet installation for our new café space. Materials provided.": "Kaafee haaraa keenyaaf ibsaa fi karaa qabsiisaa xumuruuf elektirikshaanii hayyama qabu barbaanna. Meeshaan qophaa'eera.",
+    "Prepare lunch and dinner for a family of four each Saturday and Sunday. Ethiopian cuisine preferred.": "Dilbata fi Sanbata maatii nama afuriif laaqanaa fi irbaata qopheessi. Nyaata Itoophiyaa caalaatti filatamaa dha.",
+    "Join a growing local delivery team. Valid motorcycle license required; company motorbike available.": "Garee geessuu naannoo guddachaa jiruun makami. Hayyama mootoo barbaachisa; mootoo dhaabbataa ni argama.",
+    "We are adding an experienced carpenter to our small furniture team. Strong finishing skills are a plus.": "Garee meeshaa mana keessaa xiqqoo keenyaaf ogeessa muka muuxannoo qabu dabalaa jirra. Dandeettiin xumuraa cimaa faayidaa dha.",
+    "Keep a small office tidy each weekday morning. Two to three hours per day; supplies provided.": "Ganama guyyaa hojii hunda waajjira xiqqaa qulqulleessi. Guyyaatti sa'aatii lama hanga sadii; meeshaan qophaa'eera.",
+    "Seeking three dependable helpers for a residential renovation. Lunch and transport allowance included.": "Suphaa mana jireenyaaf gargaartota amanamoo sadii barbaanna. Laaqanaa fi galii geejjibaa ni dabalata.",
+    "Join the café team for weekend events. Hospitality experience and friendly service are valued.": "Sagantaa torban dhumaaf garee kaafee makami. Muuxannoo keessummeessuu fi tajaajila gaarii ni kabajama.",
+    "2 hours ago": "sa'aatii 2 dura", "5 hours ago": "sa'aatii 5 dura", "Yesterday": "Kaleessa", "2 days ago": "guyyaa 2 dura", "3 days ago": "guyyaa 3 dura", "Just now": "Amma",
+    "ETB 3,500 / month": "ETB 3,500 / ji'a", "ETB 6,000–9,000 / month": "ETB 6,000–9,000 / ji'a", "ETB 10,000–14,000 / month": "ETB 10,000–14,000 / ji'a", "ETB 6,000–8,000 / month": "ETB 6,000–8,000 / ji'a", "ETB 450 / day": "ETB 450 / guyyaa", "ETB 650 / day": "ETB 650 / guyyaa", "ETB 700 / day": "ETB 700 / guyyaa",
+    "Café lighting installation": "Dhaabuu ibsaa kaafee", "Commercial electrical": "Elektirikii daldalaa", "Safe lighting and outlet installation for a new neighborhood café.": "Kaafee naannoo haaraaf ibsaa fi karaa qabsiisaa nageenya qabu dhaabu.",
+    "Home safety inspection": "Sakatta'iinsa nageenya mana", "A careful inspection and small repairs to help a family feel secure.": "Sakatta'iinsa of eeggannoo qabu fi suphaa xiqqaa maatiin nageenya akka dhaga'u gargaaru.",
+    "Made-to-measure dining set": "Meeshaa nyaataa safaraa irratti hojjetame", "A locally made dining table and chairs with a durable natural finish.": "Minjaala nyaataa fi barcuma naannoodhaan hojjetame, xumura uumamaa cimaa qabu.",
+    "Family celebration catering": "Nyaata ayyaana maatii", "A seasonal menu prepared for a small family gathering.": "Menu yeroo qophaa'e walga'ii maatii xiqqaaf.",
+    "Electrical safety training": "Leenjii nageenya elektirikii", "Reviewed in demo": "Agarsiisa keessatti ilaalame", "Food preparation & hygiene": "Qophii nyaataa fi qulqullina", "Local hospitality program": "Sagantaa keessummeessuu naannoo", "Carpentry & joinery": "Hojii muka fi walitti hidhuu",
+    "Adama Technical Training Center": "Mana Leenjii Teekniikii fi Ogummaa Adaamaa", "Oromia Skills Development": "Misooma Dandeettii Oromiyaa",
+    "Fresh home-cooked meals for your week": "Nyaata mana keessaa haaraa torban keetiif", "A full home refresh, room by room": "Haaromsa mana guutuu, kutaa kutaan", "hour": "sa'aatii", "visit": "daawwannaa",
+    "Kitchen light repair": "Suphaa ibsaa kushinaa", "Home deep clean": "Qulqulleessuu mana gadi fageenyaa", "Family dinner prep": "Qophii irbaata maatii",
+    "Your booking with Abebe is confirmed for Nov 24.": "Qabannoon Abebe waliin Nov 24f mirkanaa'eera.", "Sara Mekonnen replied to your service request.": "Saaraa Makoonin gaaffii tajaajila keetiif deebii kennite.", "New worker profiles are available in your saved categories.": "Kutaalee olkaa'aman keetti profaayiloonni hojjettootaa haaraan jiru.", "A customer shortlisted your application.": "Maamilli iyyannoo kee galmee gabaabaatti galcheera.",
+    "Demo booking update": "Haaromsa qabannoo agarsiisaa", "Demo message": "Ergaa agarsiisaa", "Demo discovery update": "Haaromsa barbaacha agarsiisaa", "Demo application update": "Haaromsa iyyannoo agarsiisaa", "Service request": "Gaaffii tajaajila",
+    "Would Saturday morning work to talk through your request?": "Sanbata ganama gaaffii kee irratti mari'achuuf siif mijataa?",
+    "Requests in progress": "Gaaffiiwwan adeemaa jiran", "People you want to work with": "Namoota waliin hojjechuu barbaaddu", "Your demo job posts": "Maxxansaa hojii agarsiisaa kee", "Updates in this browser": "Haaromsa browser kana keessaa",
+    "Demo profile is editable": "Profaayilli agarsiisaa gulaalamuu danda'a", "Applications still in progress": "Iyyannoonni adeemaa jiran", "Requests not yet completed": "Gaaffiiwwan amma hin xumuramne", "Demo value of active requests": "Gatii agarsiisaa gaaffiiwwan aktiivii",
+    "Your momentum": "Adeemsa kee", "Suggested opportunities": "Carraawwan dhiyaatan", "Upcoming": "Dhufaa jiran", "Demo snapshot": "Cuunfaa agarsiisaa",
+    "Confirmed": "Mirkanaa'e", "Requested": "Gaafatame", "Completed": "Xumurame", "Cancelled": "Haqame", "In progress": "Adeemaa jira", "Reschedule requested": "Yeroo haaromsuun gaafatame", "Completion submitted": "Xumurri dhiyaateera",
+    "Available for new work": "Hojii haaraaf qophaa'aa", "Limited availability": "Yeroo muraasa qofa jira",
+    "Food & hospitality": "Nyaata fi keessummeessuu", "A neighborhood café bringing locally sourced coffee, thoughtful hospitality, and a welcoming place to gather to Adama.": "Buna naannoo irraa argame, keessummeessuu yaadamee qophaa'e, fi bakka walga'ii gaarii Adaamaatti fidu kaafee naannoo."
+  }
+}
+
 export function translateText(locale: Locale, text: string) {
-  return locale === "en" ? text : interfaceCopy[locale][text] ?? workflowCopy[locale][text] ?? supplementalCopy[locale][text] ?? dashboardCopy[locale][text] ?? surfaceCopy[locale][text] ?? surfaceCopy2[locale][text] ?? catalogCopy[locale][text] ?? contentCopy[locale][text] ?? actionCopy[locale][text] ?? seedCopy[locale][text] ?? profileCopy[locale][text] ?? filterCopy[locale][text] ?? completionCopy[locale][text] ?? text
+  return locale === "en" ? text : interfaceCopy[locale][text] ?? workflowCopy[locale][text] ?? supplementalCopy[locale][text] ?? dashboardCopy[locale][text] ?? surfaceCopy[locale][text] ?? surfaceCopy2[locale][text] ?? catalogCopy[locale][text] ?? contentCopy[locale][text] ?? actionCopy[locale][text] ?? seedCopy[locale][text] ?? profileCopy[locale][text] ?? filterCopy[locale][text] ?? completionCopy[locale][text] ?? marketplaceCopy[locale][text] ?? text
 }
 
 export function t(locale: Locale, key: keyof typeof messages.en) {
