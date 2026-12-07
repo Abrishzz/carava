@@ -4,7 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState } from "react"
-import { ArrowRight, Bell, BriefcaseBusiness, CalendarClock, ChevronDown, Grid2X2, House, Menu, MapPin, Search, ShieldCheck, Sparkles, X } from "lucide-react"
+import { ArrowRight, Bell, BriefcaseBusiness, CalendarClock, ChevronDown, House, Menu, MapPin, MessageCircle, Search, ShieldCheck, Sparkles, UserRound, X } from "lucide-react"
 import { neighborhoods, type Locale } from "@/lib/carava-data"
 import { localeLabels, t, translateText } from "@/lib/carava-i18n"
 import { marketplaceDataMode } from "@/lib/carava-api"
@@ -20,13 +20,15 @@ export function SiteHeader({ locale, onLocaleChange, onSignOut, signedIn = false
     [t(locale, "workers"), "/search"],
     [t(locale, "jobs"), "/jobs"],
     [t(locale, "categories"), "/categories"],
-    [t(locale, "businesses"), "/businesses/sample-business"],
+    // MVP: business profiles stay reachable from detail pages, but the header link is hidden.
+    // [t(locale, "businesses"), "/businesses/sample-business"],
   ]
+  // MVP: the bottom bar now mirrors the four primary destinations instead of account-only tabs.
   const tabs = [
     { href: "/", label: t(locale, "home"), icon: House, active: pathname === "/" },
-    { href: "/search", label: t(locale, "search"), icon: Search, active: pathname.startsWith("/search") },
-    { href: "/account/bookings", label: translateText(locale, "Requests"), icon: CalendarClock, active: pathname.startsWith("/account/bookings") },
-    { href: "/account/notifications", label: translateText(locale, "Alerts"), icon: Bell, active: pathname.startsWith("/account/notifications"), alert: unreadCount > 0 },
+    { href: "/search", label: t(locale, "search"), icon: Search, active: pathname.startsWith("/search") || pathname.startsWith("/workers") || pathname.startsWith("/services") },
+    { href: "/jobs", label: t(locale, "jobs"), icon: BriefcaseBusiness, active: pathname.startsWith("/jobs") },
+    { href: workspaceHref, label: translateText(locale, signedIn ? "Workspace" : "Account"), icon: UserRound, active: pathname.startsWith("/account") || pathname.startsWith("/worker"), alert: unreadCount > 0 },
   ]
   return <>
     <header className="site-header"><div className="site-header-inner"><Brand locale={locale} />
@@ -53,36 +55,48 @@ export function SiteHeader({ locale, onLocaleChange, onSignOut, signedIn = false
         const Icon = tab.icon
         return <Link aria-current={tab.active ? "page" : undefined} className={tab.active ? "mobile-tab is-active" : "mobile-tab"} href={tab.href} key={tab.href} onClick={() => setMenuOpen(false)}><Icon aria-hidden="true" size={20} /><span>{tab.label}</span>{tab.alert && <span className="mobile-tab-dot" />}</Link>
       })}
-      <button aria-controls="main-navigation" aria-expanded={menuOpen} aria-label={translateText(locale, "More")} className={menuOpen ? "mobile-tab mobile-tab-button is-active" : "mobile-tab mobile-tab-button"} onClick={() => setMenuOpen(!menuOpen)} type="button"><Grid2X2 aria-hidden="true" size={20} /><span>{translateText(locale, "More")}</span></button>
+      {/* MVP: the header menu already opens secondary links, so the bottom bar stays focused on the four primary destinations.
+      <button aria-controls="main-navigation" aria-expanded={menuOpen} aria-label={translateText(locale, "More")} className={menuOpen ? "mobile-tab mobile-tab-button is-active" : "mobile-tab mobile-tab-button"} onClick={() => setMenuOpen(!menuOpen)} type="button"><span aria-hidden="true" className="mobile-tab-more">•••</span><span>{translateText(locale, "More")}</span></button>
+      */}
     </nav>
   </>
 }
 
-export function DashboardMobileTabBar({ locale, unreadCount = 0, workspaceHref = "/account" }: { locale: Locale; unreadCount?: number; workspaceHref?: string }) {
+export function DashboardMobileTabBar({ locale, unreadCount = 0 }: { locale: Locale; unreadCount?: number }) {
   const pathname = usePathname() || "/"
-  const [menuOpen, setMenuOpen] = useState(false)
+  const role = pathname.startsWith("/worker") ? "worker" : "account"
+  // MVP: the dashboard bottom bar focuses on the tasks people use most.
+  // Old tabs and the extra menu sheet are kept below as a comment so they can be restored.
+  // const [menuOpen, setMenuOpen] = useState(false)
+  // const oldTabs = [
+  //   { href: "/", label: t(locale, "home"), icon: House, active: pathname === "/" },
+  //   { href: "/search", label: t(locale, "search"), icon: Search, active: pathname.startsWith("/search") },
+  //   { href: "/account/bookings", label: translateText(locale, "Requests"), icon: CalendarClock, active: pathname.startsWith("/account/bookings") },
+  //   { href: "/account/notifications", label: translateText(locale, "Alerts"), icon: Bell, active: pathname.startsWith("/account/notifications"), alert: unreadCount > 0 },
+  // ]
+  // const menuLinks = [
+  //   [t(locale, "home"), "/"],
+  //   [t(locale, "workers"), "/search"],
+  //   [t(locale, "jobs"), "/jobs"],
+  //   [t(locale, "categories"), "/categories"],
+  //   [t(locale, "dashboard"), `/${role}`],
+  // ]
   const tabs = [
-    { href: "/", label: t(locale, "home"), icon: House, active: pathname === "/" },
-    { href: "/search", label: t(locale, "search"), icon: Search, active: pathname.startsWith("/search") },
-    { href: "/account/bookings", label: translateText(locale, "Requests"), icon: CalendarClock, active: pathname.startsWith("/account/bookings") },
-    { href: "/account/notifications", label: translateText(locale, "Alerts"), icon: Bell, active: pathname.startsWith("/account/notifications"), alert: unreadCount > 0 },
-  ]
-  const menuLinks = [
-    [t(locale, "home"), "/"],
-    [t(locale, "workers"), "/search"],
-    [t(locale, "jobs"), "/jobs"],
-    [t(locale, "categories"), "/categories"],
-    [t(locale, "dashboard"), workspaceHref],
+    { href: `/${role}`, label: translateText(locale, "Overview"), icon: House, active: pathname === `/${role}` },
+    { href: `/${role}/bookings`, label: translateText(locale, "Bookings"), icon: CalendarClock, active: pathname.startsWith(`/${role}/bookings`) },
+    { href: `/${role}/messages`, label: translateText(locale, "Messages"), icon: MessageCircle, active: pathname.startsWith(`/${role}/messages`) },
+    { href: `/${role}/notifications`, label: translateText(locale, "Alerts"), icon: Bell, active: pathname.startsWith(`/${role}/notifications`), alert: unreadCount > 0 },
   ]
   return <>
     <nav aria-label={translateText(locale, "Main navigation")} className="mobile-tab-bar">
       {tabs.map((tab) => {
         const Icon = tab.icon
-        return <Link aria-current={tab.active ? "page" : undefined} className={tab.active ? "mobile-tab is-active" : "mobile-tab"} href={tab.href} key={tab.href} onClick={() => setMenuOpen(false)}><Icon aria-hidden="true" size={20} /><span>{tab.label}</span>{tab.alert && <span className="mobile-tab-dot" />}</Link>
+        return <Link aria-current={tab.active ? "page" : undefined} className={tab.active ? "mobile-tab is-active" : "mobile-tab"} href={tab.href} key={tab.href}><Icon aria-hidden="true" size={20} /><span>{tab.label}</span>{tab.alert && <span className="mobile-tab-dot" />}</Link>
       })}
-      <button aria-controls="mobile-dashboard-menu" aria-expanded={menuOpen} aria-label={translateText(locale, "More")} className={menuOpen ? "mobile-tab mobile-tab-button is-active" : "mobile-tab mobile-tab-button"} onClick={() => setMenuOpen(!menuOpen)} type="button"><Grid2X2 aria-hidden="true" size={20} /><span>{translateText(locale, "More")}</span></button>
+      {/* MVP: extra menu sheet removed. Restore the More button and menu below if needed. */}
+      {/* <button aria-controls="mobile-dashboard-menu" aria-expanded={menuOpen} aria-label={translateText(locale, "More")} className={menuOpen ? "mobile-tab mobile-tab-button is-active" : "mobile-tab mobile-tab-button"} onClick={() => setMenuOpen(!menuOpen)} type="button"><span aria-hidden="true">•••</span><span>{translateText(locale, "More")}</span></button> */}
     </nav>
-    {menuOpen && <nav aria-label={translateText(locale, "Main navigation")} className="mobile-dashboard-menu is-open" id="mobile-dashboard-menu">{menuLinks.map(([label, href]) => <Link href={href} key={href} onClick={() => setMenuOpen(false)}>{label}</Link>)}</nav>}
+    {/* {menuOpen && <nav aria-label={translateText(locale, "Main navigation")} className="mobile-dashboard-menu is-open" id="mobile-dashboard-menu">{menuLinks.map(([label, href]) => <Link href={href} key={href} onClick={() => setMenuOpen(false)}>{label}</Link>)}</nav>} */}
   </>
 }
 

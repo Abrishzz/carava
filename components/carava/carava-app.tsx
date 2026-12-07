@@ -20,6 +20,10 @@ const bookingKey = "carava-demo-bookings"
 const jobsKey = "carava-demo-marketplace-jobs"
 const applicationsKey = "carava-demo-marketplace-applications"
 
+// MVP: business and admin workspaces are disabled, so legacy demo sessions fall back to the customer workspace.
+const mvpWorkspaceHref = (accountType: Parameters<typeof roleForAccountType>[0]) =>
+  roleForAccountType(accountType) === "worker" ? "/worker" : "/account"
+
 export function CaravaApp() {
   const pathname = usePathname() || "/"
   const router = useRouter()
@@ -53,7 +57,7 @@ export function CaravaApp() {
   const showToast = (message: string) => setToastMessage(translateText(locale, message))
   const changeLocale = (next: Locale) => setLocale(next)
   const currentAccountType = parseAccountType(accountTypeValue)
-  const workspaceHref = `/${roleForAccountType(currentAccountType)}`
+  const workspaceHref = mvpWorkspaceHref(currentAccountType)
   const { unreadCount } = useDemoNotifications(roleForAccountType(currentAccountType), locale)
   const signOut = () => { setSignedIn(false); showToast("Demo signed out. No live session was ended.") }
   const openMessage = (author: string, recipients: ("account" | "worker" | "business" | "admin")[], subject: string) => setMessageTarget({ author, recipients, subject })
@@ -137,7 +141,7 @@ export function CaravaApp() {
   // const dashboardMatch = pathname.match(/^\/(account|worker|business|admin)(?:\/|$)/)
   const dashboardMatch = pathname.match(/^\/(account|worker)(?:\/|$)/)
   const role = dashboardMatch?.[1] as "account" | "worker" | "business" | "admin" | undefined
-  if (role) return <><DashboardPage applications={jobApplications} bookings={bookings} displayName={role === "business" ? businessProfile.name : role === "worker" ? "Abebe Tadesse" : role === "admin" ? "Carava Admin" : accountName} jobs={marketplaceJobs} locale={locale} onApplyJob={applyToJob} onCreateJob={createJob} onUpdateJob={updateJob} onLocaleChange={changeLocale} onToast={showToast} onToggleSave={toggleSaved} onUpdateApplication={updateApplicationStage} onUpdateBooking={updateBooking} onUpdateJobStatus={updateJobStatus} pathname={pathname} role={role} savedIds={savedIds} /><DashboardMobileTabBar locale={locale} unreadCount={unreadCount} workspaceHref={workspaceHref} /><Toast locale={locale} message={toastMessage} onClose={() => setToastMessage("")} /></>
+  if (role) return <><DashboardPage applications={jobApplications} bookings={bookings} displayName={role === "business" ? businessProfile.name : role === "worker" ? "Abebe Tadesse" : role === "admin" ? "Carava Admin" : accountName} jobs={marketplaceJobs} locale={locale} onApplyJob={applyToJob} onCreateJob={createJob} onUpdateJob={updateJob} onLocaleChange={changeLocale} onToast={showToast} onToggleSave={toggleSaved} onUpdateApplication={updateApplicationStage} onUpdateBooking={updateBooking} onUpdateJobStatus={updateJobStatus} pathname={pathname} role={role} savedIds={savedIds} /><DashboardMobileTabBar locale={locale} unreadCount={unreadCount} /><Toast locale={locale} message={toastMessage} onClose={() => setToastMessage("")} /></>
 
   const parts = pathname.split("/").filter(Boolean)
   const page = parts[0] ?? "home"
@@ -200,7 +204,7 @@ function AuthPage({ mode, locale, onToast, router }: { mode: string; locale: Loc
     if (mode === "login") {
       const savedAccountType = readAccountType()
       writeDemoStorageSnapshot(signedInKey, true)
-      finish(`/${roleForAccountType(savedAccountType)}`, "Signed in to the demo workspace. No real authentication was performed.")
+      finish(mvpWorkspaceHref(savedAccountType), "Signed in to the demo workspace. No real authentication was performed.")
     } else if (isRegister) {
       router.push("/verify")
     } else if (mode === "forgot-password") setSubmitted(true)
@@ -216,7 +220,7 @@ function AuthPage({ mode, locale, onToast, router }: { mode: string; locale: Loc
     } else if (isOnboarding) {
       writeOnboardingProfile(accountType, name, category, neighborhood)
       setStep(1)
-      finish(`/${roleForAccountType(accountType)}`, "Your demo profile is ready. Verification is still pending and no documents were submitted.")
+      finish(mvpWorkspaceHref(accountType), "Your demo profile is ready. Verification is still pending and no documents were submitted.")
     }
   }
   return <main className="auth-page"><section aria-labelledby="auth-title" className="auth-card"><Brand locale={locale} /><div className="eyebrow">{translateText(locale, "A WARM WELCOME TO ADAMA'S WORK COMMUNITY")}</div><h1 id="auth-title">{heading}</h1><p>{subheading}</p>{(isOnboarding || isRegister) && <div className="demo-banner auth-demo-banner"><ShieldCheck size={15} /><span>{translateText(locale, isOnboarding ? "Onboarding demo — details are not sent to a backend or verification team." : "Demo account setup — no real authentication or OTP will be created.")}</span></div>}

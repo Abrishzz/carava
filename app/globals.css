@@ -96,6 +96,8 @@ button { color: inherit; }
 .hero-copy h1 { max-width: 540px; margin: 0; color: var(--ink); font-family: Georgia, 'Times New Roman', serif; font-size: clamp(46px, 5.15vw, 69px); font-weight: 500; letter-spacing: -2.8px; line-height: 1.04; }
 .hero-copy h1 em { color: #bd8a34; font-weight: 500; }
 .hero-description { max-width: 462px; margin: 21px 0 26px; color: #62737c; font-size: 15px; line-height: 1.8; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+.hero-actions .button { min-height: 44px; }
 .search-box { min-height: 67px; display: flex; align-items: center; gap: 11px; padding: 8px 9px 8px 18px; border: 1px solid #e5e8e4; border-radius: 11px; background: white; box-shadow: 0 11px 27px rgba(37,55,62,.065); }
 .search-box-icon { flex: 0 0 auto; color: #829197; }
 .search-box input { min-width: 0; flex: 1; border: 0; outline: none; color: var(--ink); background: transparent; font-size: 13px; }
@@ -975,6 +977,9 @@ button { color: inherit; }
   .home-page .hero-copy h1 { color: #fff; font-family: inherit; font-size: 34px; font-weight: 700; letter-spacing: -1.2px; line-height: 1.08; }
   .home-page .hero-copy h1 em { color: var(--mobile-accent); }
   .home-page .hero-description { color: #b9c1c2; font-size: 12px; line-height: 1.55; }
+  .home-page .hero-actions { margin-top: 13px; gap: 8px; }
+  .home-page .hero-actions .button { min-height: 42px; flex: 1 1 0; padding: 0 12px; border-radius: 11px; font-size: 12px; }
+  .home-page .hero-actions .button-outline { border-color: rgba(255, 255, 255, .18); color: #eef1ef; background: rgba(255, 255, 255, .05); }
   .home-page .hero-media-wrap { display: none; }
   .home-page .trust-strip { border-color: rgba(255, 255, 255, .08); background: #1f2528; }
   .home-page .trust-stat { color: #aeb7ba; }
