@@ -142,11 +142,19 @@ export const initialBookings: DemoBooking[] = [
   { id: "BK-2031", worker: "Sara Mekonnen", service: "Family dinner prep", date: "Nov 28, 2026 · 2:00 PM", status: "Requested", amount: 1200 },
 ]
 
+// MVP: only the customer and worker workspaces are enabled for now.
+// The full workspace map is kept below as a comment so it can be restored later.
+// Full account: ["Overview", "My profile", "Saved workers", "Service requests", "Bookings", "My job posts", "Applications", "Messages", "Notifications", "Payments", "Receipts", "Reviews", "Complaints & disputes", "Settings", "Privacy & data"]
+// Full worker: ["Overview", "My profile", "Skills & categories", "Services & pricing", "Portfolio", "Certificates", "Verification", "Availability calendar", "Job discovery", "Applications", "Invitations", "Bookings", "Messages", "Notifications", "Earnings", "Payouts", "Reviews", "Premium subscription", "Settings"]
+// Full business: ["Overview", "Company profile", "Company verification", "Vacancies", "Applicants", "Candidates", "Recruitment pipeline", "Interviews", "Team members", "Team roles", "Worker assignments", "Bookings", "Messages", "Notifications", "Analytics", "Subscription", "Settings"]
+// Full admin: ["Overview", "Users", "Customers", "Workers", "Businesses", "Worker verification", "Business verification", "Categories", "Subcategories", "Services", "Job approval", "Job management", "Bookings", "Applications", "Recruitment", "Payments", "Transactions", "Commission configuration", "Payouts", "Refunds", "Disputes", "Reviews & moderation", "Messages & support", "Emergency support", "Notifications", "Subscriptions", "Advertisements & promotions", "Locations & service zones", "Roles & permissions", "Audit logs", "Analytics & reports", "Exports", "Platform settings"]
 export const dashboardSections: Record<string, string[]> = {
-  account: ["Overview", "My profile", "Saved workers", "Service requests", "Bookings", "My job posts", "Applications", "Messages", "Notifications", "Payments", "Receipts", "Reviews", "Complaints & disputes", "Settings", "Privacy & data"],
-  worker: ["Overview", "My profile", "Skills & categories", "Services & pricing", "Portfolio", "Certificates", "Verification", "Availability calendar", "Job discovery", "Applications", "Invitations", "Bookings", "Messages", "Notifications", "Earnings", "Payouts", "Reviews", "Premium subscription", "Settings"],
-  business: ["Overview", "Company profile", "Company verification", "Vacancies", "Applicants", "Candidates", "Recruitment pipeline", "Interviews", "Team members", "Team roles", "Worker assignments", "Bookings", "Messages", "Notifications", "Analytics", "Subscription", "Settings"],
-  admin: ["Overview", "Users", "Customers", "Workers", "Businesses", "Worker verification", "Business verification", "Categories", "Subcategories", "Services", "Job approval", "Job management", "Bookings", "Applications", "Recruitment", "Payments", "Transactions", "Commission configuration", "Payouts", "Refunds", "Disputes", "Reviews & moderation", "Messages & support", "Emergency support", "Notifications", "Subscriptions", "Advertisements & promotions", "Locations & service zones", "Roles & permissions", "Audit logs", "Analytics & reports", "Exports", "Platform settings"],
+  account: ["Overview", "My profile", "Saved workers", "Bookings", "Messages", "Notifications"],
+  worker: ["Overview", "My profile", "Services & pricing", "Job discovery", "Applications", "Bookings", "Messages", "Notifications"],
+  // MVP: business workspace is disabled.
+  // business: ["Overview", "Company profile", "Company verification", "Vacancies", "Applicants", "Candidates", "Recruitment pipeline", "Interviews", "Team members", "Team roles", "Worker assignments", "Bookings", "Messages", "Notifications", "Analytics", "Subscription", "Settings"],
+  // MVP: admin workspace is disabled.
+  // admin: ["Overview", "Users", "Customers", "Workers", "Businesses", "Worker verification", "Business verification", "Categories", "Subcategories", "Services", "Job approval", "Job management", "Bookings", "Applications", "Recruitment", "Payments", "Transactions", "Commission configuration", "Payouts", "Refunds", "Disputes", "Reviews & moderation", "Messages & support", "Emergency support", "Notifications", "Subscriptions", "Advertisements & promotions", "Locations & service zones", "Roles & permissions", "Audit logs", "Analytics & reports", "Exports", "Platform settings"],
 }
 
 export interface DemoUser {
