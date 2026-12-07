@@ -133,7 +133,10 @@ export function newId(prefix: string) {
 }
 
 export function resolveDatabasePath() {
-  return process.env.CARAVA_SQLITE_PATH ?? ".data/carava.sqlite"
+  if (process.env.CARAVA_SQLITE_PATH) return process.env.CARAVA_SQLITE_PATH
+  // Vercel (and most serverless hosts) only allow writes under /tmp.
+  if (process.env.VERCEL) return "/tmp/carava.sqlite"
+  return ".data/carava.sqlite"
 }
 
 export function createDatabase(path = resolveDatabasePath()): CaravaDatabase {
