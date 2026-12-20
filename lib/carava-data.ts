@@ -153,7 +153,7 @@ export const initialBookings: DemoBooking[] = [
 export const dashboardSections: Record<string, string[]> = {
   account: ["Overview", "My profile", "Saved workers", "Bookings", "Messages", "Notifications", "Payments", "Receipts", "Reviews", "Settings", "Privacy & data"],
   worker: ["Overview", "My profile", "Services & pricing", "Portfolio", "Certificates", "Job discovery", "Applications", "Bookings", "Messages", "Notifications", "Earnings", "Payouts", "Reviews"],
-  business: ["Overview", "Company profile", "Company verification", "Vacancies", "Applicants", "Candidates", "Recruitment pipeline", "Interviews", "Team members", "Team roles", "Worker assignments", "Analytics", "Bookings", "Messages", "Notifications"],
+  business: ["Overview", "Company profile", "Company verification", "Vacancies", "Applicants", "Candidates", "Recruitment pipeline", "Interviews", "Team members", "Team roles", "Worker assignments", "Analytics", "Bookings", "Messages", "Notifications", "Settings"],
   admin: ["Overview", "Users", "Job approval", "Worker verification", "Messages & support", "Payments", "Disputes", "Platform settings", "Notifications", "Audit logs"],
 }
 
