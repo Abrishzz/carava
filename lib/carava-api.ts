@@ -61,32 +61,36 @@ function relevanceScore(worker: Worker, query: string, category: string) {
   return score
 }
 
+export function searchWorkersIn(list: Worker[], filters: SearchFilters = {}): PageResult<Worker> {
+  const query = filters.query?.trim().toLowerCase() ?? ""
+  const aliases = categoryAliases(filters.category)
+  const searchable = (worker: Worker) => [worker.name, worker.headline, worker.category, worker.about, ...worker.skills, ...worker.languages].join(" ").toLowerCase()
+  const filtered = list.filter((worker) => {
+    const matchesQuery = !query || searchable(worker).includes(query)
+    const matchesCategory = !aliases.length || aliases.some((alias) => worker.category.toLowerCase().includes(alias) || worker.skills.some((skill) => skill.toLowerCase().includes(alias)))
+    const matchesLocation = !filters.location || worker.location.toLowerCase().includes(filters.location.toLowerCase())
+    const matchesPrice = filters.maxPrice === undefined || worker.hourlyRate <= filters.maxPrice
+    const matchesExperience = filters.minExperience === undefined || worker.experience >= filters.minExperience
+    const matchesLanguage = !filters.language || worker.languages.some((language) => language.toLowerCase() === filters.language?.toLowerCase())
+    const matchesRadius = filters.radiusKm === undefined || (worker.distanceKm ?? 0) <= filters.radiusKm
+    return matchesQuery && matchesCategory && matchesLocation && matchesPrice && matchesExperience && matchesLanguage && matchesRadius && (!filters.minRating || worker.rating >= filters.minRating) && (!filters.availableOnly || worker.available) && (!filters.verifiedOnly || worker.verified)
+  })
+  const sorted = [...filtered].sort((a, b) => {
+    switch (filters.sortBy) {
+      case "rating": return b.rating - a.rating || b.reviewCount - a.reviewCount
+      case "price-low": return a.hourlyRate - b.hourlyRate || b.rating - a.rating
+      case "price-high": return b.hourlyRate - a.hourlyRate || b.rating - a.rating
+      case "newest": return (b.joinedAt ?? "").localeCompare(a.joinedAt ?? "") || b.id.localeCompare(a.id)
+      case "relevance":
+      default: return relevanceScore(b, query, filters.category ?? "") - relevanceScore(a, query, filters.category ?? "")
+    }
+  })
+  return pageResult(sorted, filters.page, filters.pageSize)
+}
+
 export const mockMarketplaceApi: MarketplaceApi = {
   async searchWorkers(filters = {}) {
-    const query = filters.query?.trim().toLowerCase() ?? ""
-    const aliases = categoryAliases(filters.category)
-    const searchable = (worker: Worker) => [worker.name, worker.headline, worker.category, worker.about, ...worker.skills, ...worker.languages].join(" ").toLowerCase()
-    const filtered = workers.filter((worker) => {
-      const matchesQuery = !query || searchable(worker).includes(query)
-      const matchesCategory = !aliases.length || aliases.some((alias) => worker.category.toLowerCase().includes(alias) || worker.skills.some((skill) => skill.toLowerCase().includes(alias)))
-      const matchesLocation = !filters.location || worker.location.toLowerCase().includes(filters.location.toLowerCase())
-      const matchesPrice = filters.maxPrice === undefined || worker.hourlyRate <= filters.maxPrice
-      const matchesExperience = filters.minExperience === undefined || worker.experience >= filters.minExperience
-      const matchesLanguage = !filters.language || worker.languages.some((language) => language.toLowerCase() === filters.language?.toLowerCase())
-      const matchesRadius = filters.radiusKm === undefined || (worker.distanceKm ?? 0) <= filters.radiusKm
-      return matchesQuery && matchesCategory && matchesLocation && matchesPrice && matchesExperience && matchesLanguage && matchesRadius && (!filters.minRating || worker.rating >= filters.minRating) && (!filters.availableOnly || worker.available) && (!filters.verifiedOnly || worker.verified)
-    })
-    const sorted = [...filtered].sort((a, b) => {
-      switch (filters.sortBy) {
-        case "rating": return b.rating - a.rating || b.reviewCount - a.reviewCount
-        case "price-low": return a.hourlyRate - b.hourlyRate || b.rating - a.rating
-        case "price-high": return b.hourlyRate - a.hourlyRate || b.rating - a.rating
-        case "newest": return (b.joinedAt ?? "").localeCompare(a.joinedAt ?? "") || b.id.localeCompare(a.id)
-        case "relevance":
-        default: return relevanceScore(b, query, filters.category ?? "") - relevanceScore(a, query, filters.category ?? "")
-      }
-    })
-    return pageResult(sorted, filters.page, filters.pageSize)
+    return searchWorkersIn(workers, filters)
   },
   async searchJobs(query = "") {
     const normalizedQuery = query.trim().toLowerCase()

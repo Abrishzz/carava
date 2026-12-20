@@ -13,6 +13,7 @@ export interface Category {
 
 export interface Worker {
   id: string
+  userId?: string
   name: string
   headline: string
   category: string
@@ -36,6 +37,7 @@ export interface Job {
   moderationStatus?: "pending" | "approved" | "rejected"
   title: string
   businessId?: string
+  ownerId?: string
   company: string
   category: string
   location: string
@@ -149,12 +151,10 @@ export const initialBookings: DemoBooking[] = [
 // Full business: ["Overview", "Company profile", "Company verification", "Vacancies", "Applicants", "Candidates", "Recruitment pipeline", "Interviews", "Team members", "Team roles", "Worker assignments", "Bookings", "Messages", "Notifications", "Analytics", "Subscription", "Settings"]
 // Full admin: ["Overview", "Users", "Customers", "Workers", "Businesses", "Worker verification", "Business verification", "Categories", "Subcategories", "Services", "Job approval", "Job management", "Bookings", "Applications", "Recruitment", "Payments", "Transactions", "Commission configuration", "Payouts", "Refunds", "Disputes", "Reviews & moderation", "Messages & support", "Emergency support", "Notifications", "Subscriptions", "Advertisements & promotions", "Locations & service zones", "Roles & permissions", "Audit logs", "Analytics & reports", "Exports", "Platform settings"]
 export const dashboardSections: Record<string, string[]> = {
-  account: ["Overview", "My profile", "Saved workers", "Bookings", "Messages", "Notifications"],
-  worker: ["Overview", "My profile", "Services & pricing", "Job discovery", "Applications", "Bookings", "Messages", "Notifications"],
-  // MVP: business workspace is disabled.
-  // business: ["Overview", "Company profile", "Company verification", "Vacancies", "Applicants", "Candidates", "Recruitment pipeline", "Interviews", "Team members", "Team roles", "Worker assignments", "Bookings", "Messages", "Notifications", "Analytics", "Subscription", "Settings"],
-  // MVP: admin workspace is disabled.
-  // admin: ["Overview", "Users", "Customers", "Workers", "Businesses", "Worker verification", "Business verification", "Categories", "Subcategories", "Services", "Job approval", "Job management", "Bookings", "Applications", "Recruitment", "Payments", "Transactions", "Commission configuration", "Payouts", "Refunds", "Disputes", "Reviews & moderation", "Messages & support", "Emergency support", "Notifications", "Subscriptions", "Advertisements & promotions", "Locations & service zones", "Roles & permissions", "Audit logs", "Analytics & reports", "Exports", "Platform settings"],
+  account: ["Overview", "My profile", "Saved workers", "Bookings", "Messages", "Notifications", "Payments", "Receipts", "Reviews", "Settings", "Privacy & data"],
+  worker: ["Overview", "My profile", "Services & pricing", "Portfolio", "Certificates", "Job discovery", "Applications", "Bookings", "Messages", "Notifications", "Earnings", "Payouts", "Reviews"],
+  business: ["Overview", "Company profile", "Company verification", "Vacancies", "Applicants", "Candidates", "Recruitment pipeline", "Interviews", "Team members", "Team roles", "Worker assignments", "Analytics", "Bookings", "Messages", "Notifications"],
+  admin: ["Overview", "Users", "Job approval", "Worker verification", "Messages & support", "Payments", "Disputes", "Platform settings", "Notifications", "Audit logs"],
 }
 
 export interface DemoUser {

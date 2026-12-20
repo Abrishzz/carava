@@ -16,5 +16,8 @@ export default defineConfig({
     url: "http://127.0.0.1:3000",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
+    // E2E stays on the deterministic browser-local demo; live Supabase auth is
+    // exercised separately against a disposable project.
+    env: { NEXT_PUBLIC_SUPABASE_URL: "", NEXT_PUBLIC_SUPABASE_ANON_KEY: "" },
   },
 })
